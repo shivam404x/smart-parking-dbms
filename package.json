@@ -1,0 +1,31 @@
+{
+  "name": "smart-parking-dbms",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Project 6 - Smart Parking Management & Allocation System (DBMS Capstone)",
+  "engines": {
+    "node": "24.x"
+  },
+  "scripts": {
+    "seed": "node scripts/generate_seed.mjs",
+    "build": "vite build app/client --outDir ../dist --emptyOutDir",
+    "start": "node app/server/index.mjs",
+    "test": "node tests/run_tests.mjs",
+    "demo:section8": "node scripts/demo_advanced_dbms.mjs",
+    "demo:section9": "node scripts/demo_nosql_comparison.mjs"
+  },
+  "dependencies": {
+    "express": "^5.3.0",
+    "lucide-react": "^1.57.0",
+    "react": "^19.2.8",
+    "react-dom": "^19.2.8"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^6.1.1",
+    "autoprefixer": "^10.6.1",
+    "postcss": "^8.5.30",
+    "tailwindcss": "^3.4.19",
+    "vite": "^8.3.0"
+  }
+}

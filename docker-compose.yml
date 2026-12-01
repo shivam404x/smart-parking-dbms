@@ -1,0 +1,31 @@
+# Cloud & Containerized Deployment (CO4 Optional Extension)
+# Launches PostgreSQL 16 (with auto-loaded schema + seed SQL) and MongoDB 8
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: smart_parking_pg
+    environment:
+      POSTGRES_DB: smart_parking
+      POSTGRES_USER: parking_admin
+      POSTGRES_PASSWORD: change_me_in_prod
+    ports:
+      - "5432:5432"
+    volumes:
+      - ./sql/01_schema.sql:/docker-entrypoint-initdb.d/01_schema.sql:ro
+      - ./sql/02_seed_data.sql:/docker-entrypoint-initdb.d/02_seed_data.sql:ro
+      - ./sql/03_views_indexes_plpgsql.sql:/docker-entrypoint-initdb.d/03_views_indexes_plpgsql.sql:ro
+      - ./sql/07_star_schema_etl.sql:/docker-entrypoint-initdb.d/04_star_schema_etl.sql:ro
+      - pg_data:/var/lib/postgresql/data
+
+  mongodb:
+    image: mongo:8.0
+    container_name: smart_parking_mongo
+    ports:
+      - "27017:27017"
+    volumes:
+      - ./nosql/parking_events_mongo.js:/docker-entrypoint-initdb.d/parking_events_mongo.js:ro
+      - mongo_data:/data/db
+
+volumes:
+  pg_data:
+  mongo_data:
